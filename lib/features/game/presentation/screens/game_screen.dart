@@ -3,7 +3,7 @@ import '../state/game_notifier.dart';
 import '../widgets/canvas_area.dart';
 import '../widgets/inventory_area.dart';
 import '../widgets/discovery_dialog.dart';
-import '../widgets/recipe_book_sheet.dart'; // ИСПРАВЛЕНО (Добавлен импорт шторки рецептов)
+import '../widgets/recipe_book_sheet.dart';
 import '../../../../core/theme.dart';
 
 class GameScreen extends StatefulWidget {
@@ -27,7 +27,7 @@ class _GameScreenState extends State<GameScreen> {
               children: [
                 Column(
                   children: [
-                    // Заголовок игры
+
                     Padding(
                       padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 12),
                       child: Row(
@@ -44,7 +44,7 @@ class _GameScreenState extends State<GameScreen> {
                           ),
                           Row(
                             children: [
-                              // Новая кнопка Книги Рецептов
+
                               IconButton(
                                 onPressed: () {
                                   showModalBottomSheet(
@@ -69,13 +69,13 @@ class _GameScreenState extends State<GameScreen> {
                     ),
                     const Divider(height: 1, color: Colors.white10),
 
-                    // Рабочий стол (55% свободного пространства экрана)
+
                     Expanded(
                       flex: 55,
                       child: CanvasArea(notifier: _gameNotifier),
                     ),
 
-                    // Инвентарь (45% пространства экрана)
+
                     Expanded(
                       flex: 45,
                       child: InventoryArea(notifier: _gameNotifier),
@@ -83,7 +83,7 @@ class _GameScreenState extends State<GameScreen> {
                   ],
                 ),
 
-                // Оверлей для отображения разблокированных мемов
+
                 if (_gameNotifier.justDiscovered != null)
                   Positioned.fill(
                     child: Container(

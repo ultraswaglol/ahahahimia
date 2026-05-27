@@ -19,7 +19,7 @@ class _CanvasAreaState extends State<CanvasArea> {
 
     return LayoutBuilder(
       builder: (context, constraints) {
-        // Безопасно передаем реальные размеры холста в состояние в конце кадра [2]
+
         WidgetsBinding.instance.addPostFrameCallback((_) {
           widget.notifier.updateCanvasSize(Size(constraints.maxWidth, constraints.maxHeight));
         });
@@ -42,14 +42,14 @@ class _CanvasAreaState extends State<CanvasArea> {
             },
             builder: (context, candidateData, rejectedData) {
               return Stack(
-                clipBehavior: Clip.hardEdge, // ИСПРАВЛЕНО (Никаких заступов за пределы холста!) [3]
+                clipBehavior: Clip.hardEdge,
                 children: [
-                  // Сетка
+
                   Positioned.fill(
                     child: CustomPaint(painter: GridPainter()),
                   ),
 
-                  // Элементы на холсте
+
                   ...widget.notifier.canvasElements.map((placed) {
                     final isSelected = selectedId == placed.id;
 

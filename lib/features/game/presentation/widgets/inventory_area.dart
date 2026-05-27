@@ -4,7 +4,7 @@ import 'meme_element_widget.dart';
 import '../../../../core/theme.dart';
 import '../../../../core/haptics.dart';
 
-// Синьорский хелпер-маппер категорий (группирует 200+ элементов на лету без изменения модели)
+
 String getElementCategory(String id) {
   if (const ['beer', 'cat', 'sofa', 'crypto', 'work', 'internet', 'human', 'food', 'money', 'toxic'].contains(id)) {
     return 'Базовые';
@@ -57,7 +57,7 @@ class _InventoryAreaState extends State<InventoryArea> {
   Widget build(BuildContext context) {
     final unlocked = widget.notifier.unlockedElements;
 
-    // Фильтруем открытые элементы на основе поиска и выбранной категории
+
     final filteredElements = unlocked.where((model) {
       final matchesCategory = _selectedCategory == 'Все' || getElementCategory(model.id) == _selectedCategory;
       final matchesSearch = model.name.toLowerCase().contains(_searchQuery.toLowerCase()) ||
@@ -98,7 +98,7 @@ class _InventoryAreaState extends State<InventoryArea> {
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.stretch,
             children: [
-              // Шапка
+
               Padding(
                 padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 12),
                 child: Row(
@@ -145,7 +145,7 @@ class _InventoryAreaState extends State<InventoryArea> {
               ),
               const Divider(height: 1, color: Colors.white10),
 
-              // Поисковая строка в OLED-стиле с неоновым фокусом
+
               Padding(
                 padding: const EdgeInsets.fromLTRB(16, 12, 16, 8),
                 child: TextField(
@@ -186,7 +186,7 @@ class _InventoryAreaState extends State<InventoryArea> {
                 ),
               ),
 
-              // Горизонтальный скролл фильтров по Категориям
+
               SizedBox(
                 height: 38,
                 child: ListView.separated(
@@ -209,8 +209,8 @@ class _InventoryAreaState extends State<InventoryArea> {
                         duration: const Duration(milliseconds: 150),
                         padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 8),
                         decoration: BoxDecoration(
-                          color: isSelected 
-                              ? AppTheme.accentNeon.withValues(alpha: 0.15) 
+                          color: isSelected
+                              ? AppTheme.accentNeon.withValues(alpha: 0.15)
                               : Colors.black12,
                           borderRadius: BorderRadius.circular(20),
                           border: Border.all(
@@ -237,7 +237,7 @@ class _InventoryAreaState extends State<InventoryArea> {
 
               const SizedBox(height: 12),
 
-              // Сетка отфильтрованных элементов
+
               Expanded(
                 child: filteredElements.isEmpty
                     ? Center(

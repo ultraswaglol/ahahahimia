@@ -9,7 +9,7 @@ class RecipeBookSheet extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final bookItems = notifier.recipeBook;
-    
+
     final unlockedRecipes = bookItems.where((item) => item.result != null).toList();
     final hintRecipes = bookItems.where((item) => item.result == null).toList();
 
@@ -29,7 +29,7 @@ class RecipeBookSheet extends StatelessWidget {
         ),
         child: Column(
           children: [
-            // Заголовок и кнопка закрытия
+
             Padding(
               padding: const EdgeInsets.fromLTRB(20, 16, 12, 8),
               child: Row(
@@ -53,7 +53,7 @@ class RecipeBookSheet extends StatelessWidget {
             ),
             const Divider(height: 1, color: Colors.white10),
 
-            // Вкладки
+
             TabBar(
               labelColor: AppTheme.accentNeon,
               unselectedLabelColor: Colors.white38,
@@ -66,7 +66,7 @@ class RecipeBookSheet extends StatelessWidget {
               ],
             ),
 
-            // Списки
+
             Expanded(
               child: TabBarView(
                 children: [
@@ -88,8 +88,8 @@ class RecipeBookSheet extends StatelessWidget {
             ),
 
             const Divider(height: 1, color: Colors.white10),
-            
-            // Кнопка глобального сброса сейва (постироничный вайб) [3]
+
+
             Padding(
               padding: const EdgeInsets.symmetric(vertical: 8),
               child: TextButton.icon(
@@ -99,7 +99,7 @@ class RecipeBookSheet extends StatelessWidget {
                     builder: (context) => AlertDialog(
                       backgroundColor: AppTheme.surface,
                       title: const Text(
-                        '⚠️ СТЕРЕТЬ ВСЁ?', 
+                        '⚠️ СТЕРЕТЬ ВСЁ?',
                         style: TextStyle(color: Colors.redAccent, fontWeight: FontWeight.bold),
                       ),
                       content: const Text(
@@ -113,9 +113,9 @@ class RecipeBookSheet extends StatelessWidget {
                         ),
                         TextButton(
                           onPressed: () async {
-                            Navigator.pop(context); // Закрываем предупреждение
-                            Navigator.pop(context); // Закрываем Книгу рецептов
-                            await notifier.resetEntireGame(); // Полный сброс
+                            Navigator.pop(context);
+                            Navigator.pop(context);
+                            await notifier.resetEntireGame();
                           },
                           child: const Text('СТЕРЕТЬ', style: TextStyle(color: Colors.redAccent)),
                         ),
@@ -167,8 +167,8 @@ class RecipeBookSheet extends StatelessWidget {
             color: AppTheme.surface,
             borderRadius: BorderRadius.circular(16),
             border: Border.all(
-              color: isHint 
-                  ? Colors.white12 
+              color: isHint
+                  ? Colors.white12
                   : item.result!.color.withValues(alpha: 0.4),
               width: 1,
             ),
@@ -181,7 +181,7 @@ class RecipeBookSheet extends StatelessWidget {
                 child: Text('+', style: TextStyle(color: Colors.white38, fontSize: 16)),
               ),
               _buildElementBadge(item.ingredientB),
-              
+
               const Padding(
                 padding: EdgeInsets.symmetric(horizontal: 10),
                 child: Text('=', style: TextStyle(color: Colors.white38, fontSize: 16)),

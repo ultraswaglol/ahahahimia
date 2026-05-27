@@ -25,7 +25,7 @@ class DiscoveryDialog extends StatelessWidget {
           border: Border.all(color: model.color, width: 2),
           boxShadow: [
             BoxShadow(
-              color: model.color.withValues(alpha: 0.3), // Исправлено на withValues
+              color: model.color.withValues(alpha: 0.3),
               blurRadius: 24,
               spreadRadius: 2,
             )
@@ -38,7 +38,7 @@ class DiscoveryDialog extends StatelessWidget {
               '🔥 ОТКРЫТИЕ ПОСТИРОНИИ 🔥',
               style: TextStyle(
                 fontSize: 15,
-                fontWeight: FontWeight.w900, // Исправлено
+                fontWeight: FontWeight.w900,
                 color: AppTheme.accentNeon,
                 letterSpacing: 1.2,
               ),
@@ -81,7 +81,7 @@ class DiscoveryDialog extends StatelessWidget {
               ),
               child: const Text(
                 'АХАХА, ПОНЯЛ',
-                style: TextStyle(fontWeight: FontWeight.w900, letterSpacing: 1), // Исправлено на FontWeight.w900
+                style: TextStyle(fontWeight: FontWeight.w900, letterSpacing: 1),
               ),
             ),
           ],

@@ -23,12 +23,12 @@ class MemeElementWidget extends StatelessWidget {
         color: AppTheme.surface,
         borderRadius: BorderRadius.circular(16),
         border: Border.all(
-          color: model.color.withValues(alpha: 0.8), // Исправлено
+          color: model.color.withValues(alpha: 0.8),
           width: 2,
         ),
         boxShadow: [
           BoxShadow(
-            color: model.color.withValues(alpha: 0.25), // Исправлено
+            color: model.color.withValues(alpha: 0.25),
             blurRadius: 8,
             spreadRadius: 1,
             offset: const Offset(0, 2),

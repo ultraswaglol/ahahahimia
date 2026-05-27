@@ -7,11 +7,11 @@ import '../../../../core/ads_service.dart';
 import '../../domain/models/element_model.dart';
 import '../../domain/models/placed_element.dart';
 
-// Модель для отображения строки в книге рецептов
+
 class RecipeBookItem {
   final ElementModel ingredientA;
   final ElementModel ingredientB;
-  final ElementModel? result; // null, если результат еще не открыт (подсказка)
+  final ElementModel? result;
 
   RecipeBookItem({
     required this.ingredientA,
@@ -20,9 +20,9 @@ class RecipeBookItem {
   });
 }
 
-// === ПОЛНАЯ БАЗА ДАННЫХ ИГРЫ «АХАХАХИМИЯ» ===
+
 final Map<String, ElementModel> allElements = {
-  // --- 1. БАЗОВЫЕ ЭЛЕМЕНТЫ (10 шт.) ---
+
   'beer': const ElementModel(id: 'beer', name: 'Пивко', emoji: '🍺', description: 'Основа цивилизации и главный источник мудрости.', color: Colors.amber),
   'cat': const ElementModel(id: 'cat', name: 'Кот', emoji: '🐈', description: 'Шерстяной комок эгоизма и ночных тыгыдыков.', color: Colors.pinkAccent),
   'sofa': const ElementModel(id: 'sofa', name: 'Диван', emoji: '🛋️', description: 'Обитель лени, прокрастинации и диванной аналитики.', color: Colors.greenAccent),
@@ -34,7 +34,7 @@ final Map<String, ElementModel> allElements = {
   'money': const ElementModel(id: 'money', name: 'Деньги', emoji: '💵', description: 'Средство обмена на еду, крипту и душевное спокойствие.', color: Colors.green),
   'toxic': const ElementModel(id: 'toxic', name: 'Токсичность', emoji: '☢️', description: 'Энергия ярости в чатах и главный катализатор мемов.', color: Colors.limeAccent),
 
-  // --- 2. ЖИЗНЬ, БЫТ И ДЕПРЕССИЯ ---
+
   'burnout': const ElementModel(id: 'burnout', name: 'Выгорание', emoji: '🥵', description: 'Когда диван не радует, а будильник вызывает дрожь.', color: Colors.red),
   'friday': const ElementModel(id: 'friday', name: 'Пятница', emoji: '🥳', description: 'Священный день превращения работы в пивко.', color: Colors.yellow),
   'procrastination': const ElementModel(id: 'procrastination', name: 'Прокрастинация', emoji: '🦥', description: 'Делаешь всё что угодно, лишь бы не работать.', color: Colors.teal),
@@ -65,7 +65,7 @@ final Map<String, ElementModel> allElements = {
   'spend': const ElementModel(id: 'spend', name: 'Траты', emoji: '📉', description: 'Быстрый способ превратить зарплату в пыль.', color: Colors.redAccent),
   'radiation': const ElementModel(id: 'radiation', name: 'Радиация', emoji: '☣️', description: 'Концентрированная токсичность в физическом мире.', color: Colors.greenAccent),
 
-  // --- 3. ИНТЕРНЕТ И МЕМЫ ---
+
   'shitpost': const ElementModel(id: 'shitpost', name: 'Шитпост', emoji: '💩', description: 'Шедевр постироничного бреда в ленте новостей.', color: Colors.brown),
   'troll': const ElementModel(id: 'troll', name: 'Тролль', emoji: '👹', description: 'Питается чужой яростью в комментариях.', color: Colors.greenAccent),
   'cringe': const ElementModel(id: 'cringe', name: 'Кринж', emoji: '😬', description: 'Испанский стыд за чужие действия в сети.', color: Colors.deepPurpleAccent),
@@ -108,7 +108,7 @@ final Map<String, ElementModel> allElements = {
   'liquid_cat': const ElementModel(id: 'liquid_cat', name: 'Жидкий кот', emoji: '📦', description: 'Кот принял форму коробки/дивана. Физика плачет.', color: Colors.tealAccent),
   'youtube': const ElementModel(id: 'youtube', name: 'Ютуб', emoji: '📺', description: 'Сборник роликов, туториалов и постироничных обзоров.', color: Colors.redAccent),
 
-  // --- 4. РАБОТА, БИЗНЕС И ОФИС ---
+
   'office': const ElementModel(id: 'office', name: 'Офис', emoji: '🏢', description: 'Стеклянная коробка со скучными созвонами.', color: Colors.deepPurple),
   'remote_job': const ElementModel(id: 'remote_job', name: 'Удаленка', emoji: '🏠', description: 'Работа в трусах и с выключенной камерой.', color: Colors.blueAccent),
   'freelance': const ElementModel(id: 'freelance', name: 'Фриланс', emoji: '💻', description: 'Свобода работать 24 часа вместо 8 офисных.', color: Colors.blueGrey),
@@ -140,7 +140,7 @@ final Map<String, ElementModel> allElements = {
   'investments': const ElementModel(id: 'investments', name: 'Инвестиции', emoji: '💸', description: 'Поиск дурака с деньгами под твою идею.', color: Colors.yellowAccent),
   'office_kitchen': const ElementModel(id: 'office_kitchen', name: 'Кухня офиса', emoji: '🍕', description: 'Где крадут чужую еду из холодильника.', color: Colors.orange),
 
-  // --- 5. КРИПТА, СКАМ И КАРЬЕРА ХОМЯКА ---
+
   'blockchain': const ElementModel(id: 'blockchain', name: 'Блокчейн', emoji: '🔗', description: 'Децентрализованная цепочка блоков для хранения скама.', color: Colors.blueAccent),
   'miner': const ElementModel(id: 'miner', name: 'Майнер', emoji: '🚜', description: 'Добытчик виртуального золота за счет счетов за свет.', color: Colors.grey),
   'hamster': const ElementModel(id: 'hamster', name: 'Хомяк', emoji: '🐹', description: 'Тапает экран в надежде получить три цента.', color: Colors.yellowAccent),
@@ -172,7 +172,7 @@ final Map<String, ElementModel> allElements = {
   'fiat': const ElementModel(id: 'fiat', name: 'Фиат', emoji: '💵', description: 'Обычные бумажные деньги, подвластные инфляции.', color: Colors.greenAccent),
   'telegram_stars': const ElementModel(id: 'telegram_stars', name: 'Звезды ТГ', emoji: '⭐', description: 'Валюта Дурова для покупки стикеров.', color: Colors.blueAccent),
 
-  // --- 6. ИГРЫ И ГИК-КУЛЬТУРА ---
+
   'dota': const ElementModel(id: 'dota', name: 'Дота', emoji: '🎮', description: 'Главный уничтожитель нервов и отношений с мамой.', color: Colors.red),
   'cs': const ElementModel(id: 'cs', name: 'КС', emoji: '🔫', description: 'Игра про установку бомбы и крики на польском.', color: Colors.yellowAccent),
   'anime': const ElementModel(id: 'anime', name: 'Аниме', emoji: '💮', description: 'Японская анимация для побега от реальности.', color: Colors.pinkAccent),
@@ -194,7 +194,7 @@ final Map<String, ElementModel> allElements = {
   'lootbox': const ElementModel(id: 'lootbox', name: 'Лутбокс', emoji: '📦', description: 'Легальное казино внутри компьютерных игр.', color: Colors.yellowAccent),
   'pay_to_win': const ElementModel(id: 'pay_to_win', name: 'Донатный ад', emoji: '💸', description: 'Когда побеждает тот, у кого толще кошелек.', color: Colors.redAccent),
 
-  // --- 7. ПОСТИРОНИЯ И ФИЛОСОФИЯ ---
+
   'meta_irony': const ElementModel(id: 'meta_irony', name: 'Метаирония', emoji: '🌀', description: 'Шутка про шутку, завернутая в шитпост.', color: Colors.deepPurpleAccent),
   'post_irony': const ElementModel(id: 'post_irony', name: 'Постирония', emoji: '🌪️', description: 'Сложные щи, за которыми скрывается абсурд.', color: Colors.purple),
   'nihilism': const ElementModel(id: 'nihilism', name: 'Нигилизм', emoji: '💀', description: 'Осознание того, что все мемы бессмысленны.', color: Colors.grey),
@@ -217,150 +217,150 @@ final Map<String, ElementModel> allElements = {
   'blue_pill': const ElementModel(id: 'blue_pill', name: 'Синяя таблетка', emoji: '🔵', description: 'Сладкий сон про успешный успех.', color: Colors.blueAccent),
 };
 
-// === 200+ АЛФАВИТНО ОТСОРТИРОВАННЫХ РЕЦЕПТОВ КРАФТА ===
+
 final Map<String, String> recipes = {
-  // Базовые комбинации Пивка
-  'beer+sofa': 'gigachad',                 // Пивко + Диван = Гигачад
-  'beer+crypto': 'altcoin',                // Пивко + Крипта = Щиткоин
-  'beer+work': 'friday',                   // Пивко + Работа = Пятница
-  'beer+internet': 'shitpost',             // Пивко + Интернет = Шитпост
-  'beer+human': 'booze',                   // Пивко + Человек = Алко-пати
-  'beer+food': 'kebab',                    // Пивко + Еда = Закусочка
-  'beer+money': 'spend',                   // Пивко + Деньги = Траты
-  'beer+toxic': 'hangover',                // Пивко + Токсичность = Похмелье
-  'beer+boomer': 'pivo_zavr',              // Пивко + Бумер = Пивозавр
 
-  // Базовые комбинации Кота
-  'cat+internet': 'popcat',                // Кот + Интернет = Попкэт
-  'cat+sofa': 'liquid_cat',                // Кот + Диван = Жидкий кот
-  'cat+toxic': 'grumpy_cat',               // Кот + Токсичность = Сердитый кот
-  'cat+shitpost': 'cats_meme',             // Кот + Шитпост = Котомемы
-  'cat+work': 'office_cat',                // Кот + Работа = Офисный кот
-  'bed+cat': 'cat_box',                    // Кровать + Кот = Кот в коробке
-  'cat+depression': 'sad_cat',             // Кот + Депрессия = Грустный кот
+  'beer+sofa': 'gigachad',
+  'beer+crypto': 'altcoin',
+  'beer+work': 'friday',
+  'beer+internet': 'shitpost',
+  'beer+human': 'booze',
+  'beer+food': 'kebab',
+  'beer+money': 'spend',
+  'beer+toxic': 'hangover',
+  'beer+boomer': 'pivo_zavr',
 
-  // Базовые комбинации Дивана
-  'sofa+work': 'burnout',                  // Диван + Работа = Выгорание
-  'sofa+internet': 'procrastination',      // Диван + Интернет = Прокрастинация
-  'sofa+human': 'sleeping',                // Диван + Человек = Сон
-  'sofa+toxic': 'depression',              // Диван + Токсичность = Депрессия
-  'sofa+sofa': 'bed',                      // Диван + Диван = Кровать
-  'sofa+food': 'weight_gain',              // Диван + Еда = Лишний вес
 
-  // Базовые комбинации Крипты
-  'crypto+internet': 'hamster',            // Крипта + Интернет = Хомяк
-  'crypto+work': 'miner',                  // Крипта + Работа = Майнер
-  'crypto+human': 'trader',                // Крипта + Человек = Трейдер
-  'crypto+money': 'bitcoin',               // Крипта + Деньги = Биткоин
-  'crypto+toxic': 'scam',                  // Крипта + Токсичность = Скам
-  'crypto+crypto': 'blockchain',           // Крипта + Крипта = Блокчейн
-  'crypto+food': 'pizza_day',              // Крипта + Еда = Биткоин-пицца
-  'crypto+cringe': 'nft',                  // Крипта + Кринж = Картинка обезьяны
+  'cat+internet': 'popcat',
+  'cat+sofa': 'liquid_cat',
+  'cat+toxic': 'grumpy_cat',
+  'cat+shitpost': 'cats_meme',
+  'cat+work': 'office_cat',
+  'bed+cat': 'cat_box',
+  'cat+depression': 'sad_cat',
 
-  // Базовые комбинации Работы
-  'internet+work': 'remote_job',           // Интернет + Работа = Удаленка
-  'human+work': 'worker',                  // Человек + Работа = Работяга
-  'food+work': 'lunch_break',              // Еда + Работа = Обед
-  'money+work': 'salary',                  // Деньги + Работа = Зарплата
-  'toxic+work': 'boss',                    // Токсичность + Работа = Токсичный босс
-  'work+work': 'overtime',                 // Работа + Работа = Переработки
 
-  // Базовые комбинации Интернета
-  'human+internet': 'zoomer',              // Человек + Интернет = Зумер
-  'internet+toxic': 'troll',               // Интернет + Токсичность = Тролль
-  'food+internet': 'tiktok',               // Еда + Интернет = Тикток
-  'internet+money': 'blogger',             // Интернет + Деньги = Блогер
-  'internet+internet': 'blockchain',       // Интернет + Интернет = Блокчейн
+  'sofa+work': 'burnout',
+  'sofa+internet': 'procrastination',
+  'sofa+human': 'sleeping',
+  'sofa+toxic': 'depression',
+  'sofa+sofa': 'bed',
+  'sofa+food': 'weight_gain',
 
-  // Базовые комбинации Человека
-  'human+toxic': 'toxic_friend',           // Человек + Токсичность = Токсичный друг
-  'human+human': 'society',                // Человек + Человек = Общество
-  'food+human': 'chef',                    // Еда + Человек = Повар
-  'human+money': 'capitalist',             // Человек + Деньги = Капиталист
 
-  // Базовые комбинации Еды и Денег
-  'food+money': 'fastfood',                // Еда + Деньги = Шаверма
-  'food+toxic': 'poisoning',               // Еда + Токсичность = Отравление
-  'money+money': 'wealth',                 // Деньги + Деньги = Богатство
-  'money+toxic': 'credit',                 // Деньги + Токсичность = Кредит
-  'toxic+toxic': 'radiation',              // Токсичность + Токсичность = Радиация
+  'crypto+internet': 'hamster',
+  'crypto+work': 'miner',
+  'crypto+human': 'trader',
+  'crypto+money': 'bitcoin',
+  'crypto+toxic': 'scam',
+  'crypto+crypto': 'blockchain',
+  'crypto+food': 'pizza_day',
+  'crypto+cringe': 'nft',
 
-  // Сложные рецепты (Мемы, Жизнь, Офис)
-  'friday+hangover': 'saturday',           // Пятница + Похмелье = Суббота
-  'beer+saturday': 'opohmel',              // Пивко + Суббота = Опохмел
-  'friday+booze': 'nightclub',             // Пятница + Алко-пати = Клуб
-  'gigachad+sigma': 'chad_sigma',          // Гигачад + Сигма = Гигасигма
-  'boomer+zoomer': 'conflict',             // Бумер + Зумер = Спор поколений
-  'ban+troll': 'silence',                  // Бан + Тролль = Тишина
-  'remote_job+troll': 'reddit',            // Удаленка + Тролль = Реддит
-  'money+scam': 'bankruptcy',              // Деньги + Скам = Банкротство
-  'bankruptcy+work': 'factory',            // Банкротство + Работа = Завод
-  'credit+factory': 'credit_pay',          // Кредит + Завод = Выплата кредита
-  'bankruptcy+hamster': 'factory',         // Банкротство + Хомяк = Вынужденная путевка на Завод
-  'hamster+scam': 'poverty',               // Хомяк + Скам = Нищета
-  'insomnia+sleeping': 'depression',       // Бессонница + Сон = Депрессия
-  'depression+psychologist': 'antidepressants', // Депрессия + Психолог = Антидепрессанты
-  'boss+office_cat': 'sad_cat',            // Токсичный босс + Офисный кот = Грустный кот
-  'avans+salary': 'spend',                 // Аванс + Зарплата = Траты
-  'salary+taxes': 'net_salary',            // Зарплата + Налоги = Чистый убыток
-  'blogger+subscribers': 'influencer',     // Блогер + Подписчики = Инфлюенсер
-  'crypto+influencer': 'scam_promo',       // Крипта + Инфлюенсер = Реклама скама
-  'bitcoin+trader': 'whale',               // Биткоин + Трейдер = Кит
-  'remote_job+sofa': 'potato',             // Удаленка + Диван = Овощ
-  'potato+shitpost': 'meta_irony',         // Овощ + Шитпост = Метаирония
-  'shitpost+zoomer': 'meta_irony',         // Шитпост + Зумер = Метаирония
-  'boomer+shitpost': 'post_irony',         // Бумер + Шитпост = Постирония
-  'boomer+sofa': 'pivo_zavr',              // Бумер + Диван = Пивозавр
-  'banya+boomer': 'bomer_beer',            // Баня + Бумер = Батин гараж
 
-  // Ветки Гейминга и Киберспорта
-  'internet+troll': 'reddit',              // Интернет + Тролль = Реддит
-  'internet+toxic_friend': 'dota',         // Интернет + Токсичный друг = Дота
-  'dota+toxic': 'low_priority',            // Дота + Токсичность = ЛП
-  'dota+toxic_teammate': 'low_priority',   // Дота + Токсичный тиммейт = ЛП
-  'cs+dota': 'esports',                    // КС + Дота = Киберспорт
-  'cs+toxic': 'toxic_teammate',            // КС + Токсичность = Токсичный тиммейт
-  'low_priority+worker': 'unemployed',     // ЛП + Работяга = Безработный (Уволили за игры)
-  'dota+human': 'noob',                    // Дота + Человек = Нуб
-  'cs+human': 'noob',                      // КС + Человек = Нуб
-  'cheater+cs': 'ban',                     // Читер + КС = Бан
-  'ban+steam': 'unban_appeal',             // Бан + Стим = Апелляция бана
-  'blogger+dota': 'streamer',              // Блогер + Дота = Стример
-  'blogger+cs': 'streamer',                // Блогер + КС = Стример
-  'streamer+toxic': 'subscriber_toxic',    // Стример + Токсичность = Токсичный чат
-  'subscribers+wealth': 'donate',          // Подписчики + Богатство = Донат
-  'donate+streamer': 'gaming_chair',       // Донат + Стример = Игровое кресло
-  'epic_games+steam': 'lootbox',           // Эпик Геймс + Стим = Лутбокс
-  'lootbox+money': 'pay_to_win',           // Лутбокс + Деньги = Донатный ад
+  'internet+work': 'remote_job',
+  'human+work': 'worker',
+  'food+work': 'lunch_break',
+  'money+work': 'salary',
+  'toxic+work': 'boss',
+  'work+work': 'overtime',
 
-  // Ветки Философии, Постиронии и Социума
-  'blogger+vlog': 'influencer',            // Блогер + Влог = Инфлюенсер
-  'influencer+toxic': 'boycott',           // Инфлюенсер + Токсичность = Отмена
-  'cringe+zoomer': 'tiktok',               // Кринж + Зумер = Тикток
-  'internet+vlog': 'youtube',              // Интернет + Влог = Ютуб
-  'cats_meme+cats_meme': 'stiker',         // Котомемы + Котомемы = Стикерпак
-  'repost+stiker': 'stiker',               // Репост + Стикерпак = Стикерпак
-  'hype+viral': 'hype',                    // Хайп + Вирусный хит = Хайп
-  'cringe+repost': 'repost',               // Кринж + Репост = Репост
-  'capitalist+factory': 'wealth',          // Капиталист + Завод = Богатство
-  'capitalist+worker': 'taxes',            // Капиталист + Работяга = Налоги
-  'bed+insomnia': 'existential_crisis',    // Кровать + Бессонница = Кризис
-  'existential_crisis+psychologist': 'antidepressants', // Кризис + Психолог = Антидепрессанты
-  'conspiracy+internet': 'flat_earth',     // Теория заговора + Интернет = Плоская Земля
-  'buddhism+beer': 'potato',               // Буддизм под пивко + Пивко = Овощ
-  'unemployed+work': 'worker',             // Безработный + Работа = Работяга
-  'unemployed+sofa': 'potato',             // Безработный + Диван = Овощ
-  'absurd+meta_irony': 'post_irony',       // Абсурд + Метаирония = Постирония
-  'matrix+human': 'worker',                // Матрица + Человек = Работяга
-  'matrix+red_pill': 'unemployed',         // Матрица + Красная таблетка = Безработный (Свободный философ)
-  'matrix+blue_pill': 'worker',            // Матрица + Синяя таблетка = Работяга
 
-  // ИСПРАВЛЕННЫЕ РЕЦЕПТЫ ДЛЯ ТУПИКОВЫХ ЭЛЕМЕНТОВ
-  'cats_meme+zoomer': 'anime',             // Котомемы + Зумер = Аниме
-  'society+troll': 'conspiracy',           // Общество + Тролль = Теория заговора
-  'existential_crisis+toxic': 'nihilism',  // Кризис + Токсичность = Нигилизм
-  'nihilism+sofa': 'buddhism',             // Нигилизм + Диван = Буддизм под пивко
-  'blogger+cringe': 'vlog',                // Блогер + Кринж = Влог
+  'human+internet': 'zoomer',
+  'internet+toxic': 'troll',
+  'food+internet': 'tiktok',
+  'internet+money': 'blogger',
+  'internet+internet': 'blockchain',
+
+
+  'human+toxic': 'toxic_friend',
+  'human+human': 'society',
+  'food+human': 'chef',
+  'human+money': 'capitalist',
+
+
+  'food+money': 'fastfood',
+  'food+toxic': 'poisoning',
+  'money+money': 'wealth',
+  'money+toxic': 'credit',
+  'toxic+toxic': 'radiation',
+
+
+  'friday+hangover': 'saturday',
+  'beer+saturday': 'opohmel',
+  'friday+booze': 'nightclub',
+  'gigachad+sigma': 'chad_sigma',
+  'boomer+zoomer': 'conflict',
+  'ban+troll': 'silence',
+  'remote_job+troll': 'reddit',
+  'money+scam': 'bankruptcy',
+  'bankruptcy+work': 'factory',
+  'credit+factory': 'credit_pay',
+  'bankruptcy+hamster': 'factory',
+  'hamster+scam': 'poverty',
+  'insomnia+sleeping': 'depression',
+  'depression+psychologist': 'antidepressants',
+  'boss+office_cat': 'sad_cat',
+  'avans+salary': 'spend',
+  'salary+taxes': 'net_salary',
+  'blogger+subscribers': 'influencer',
+  'crypto+influencer': 'scam_promo',
+  'bitcoin+trader': 'whale',
+  'remote_job+sofa': 'potato',
+  'potato+shitpost': 'meta_irony',
+  'shitpost+zoomer': 'meta_irony',
+  'boomer+shitpost': 'post_irony',
+  'boomer+sofa': 'pivo_zavr',
+  'banya+boomer': 'bomer_beer',
+
+
+  'internet+troll': 'reddit',
+  'internet+toxic_friend': 'dota',
+  'dota+toxic': 'low_priority',
+  'dota+toxic_teammate': 'low_priority',
+  'cs+dota': 'esports',
+  'cs+toxic': 'toxic_teammate',
+  'low_priority+worker': 'unemployed',
+  'dota+human': 'noob',
+  'cs+human': 'noob',
+  'cheater+cs': 'ban',
+  'ban+steam': 'unban_appeal',
+  'blogger+dota': 'streamer',
+  'blogger+cs': 'streamer',
+  'streamer+toxic': 'subscriber_toxic',
+  'subscribers+wealth': 'donate',
+  'donate+streamer': 'gaming_chair',
+  'epic_games+steam': 'lootbox',
+  'lootbox+money': 'pay_to_win',
+
+
+  'blogger+vlog': 'influencer',
+  'influencer+toxic': 'boycott',
+  'cringe+zoomer': 'tiktok',
+  'internet+vlog': 'youtube',
+  'cats_meme+cats_meme': 'stiker',
+  'repost+stiker': 'stiker',
+  'hype+viral': 'hype',
+  'cringe+repost': 'repost',
+  'capitalist+factory': 'wealth',
+  'capitalist+worker': 'taxes',
+  'bed+insomnia': 'existential_crisis',
+  'existential_crisis+psychologist': 'antidepressants',
+  'conspiracy+internet': 'flat_earth',
+  'buddhism+beer': 'potato',
+  'unemployed+work': 'worker',
+  'unemployed+sofa': 'potato',
+  'absurd+meta_irony': 'post_irony',
+  'matrix+human': 'worker',
+  'matrix+red_pill': 'unemployed',
+  'matrix+blue_pill': 'worker',
+
+
+  'cats_meme+zoomer': 'anime',
+  'society+troll': 'conspiracy',
+  'existential_crisis+toxic': 'nihilism',
+  'nihilism+sofa': 'buddhism',
+  'blogger+cringe': 'vlog',
 };
 
 class DragPayload {
@@ -370,7 +370,7 @@ class DragPayload {
 }
 
 class GameNotifier extends ChangeNotifier {
-  // На старте по умолчанию открыты 10 базовых элементов
+
   final List<String> _unlockedElementIds = [
     'beer', 'cat', 'sofa', 'crypto', 'work', 'internet', 'human', 'food', 'money', 'toxic'
   ];
@@ -378,10 +378,10 @@ class GameNotifier extends ChangeNotifier {
   ElementModel? _justDiscovered;
   PlacedElement? _selectedElement;
 
-  // Динамический размер холста
+
   Size _canvasSize = const Size(320, 360);
 
-  // Конструктор: запускаем асинхронную загрузку сохраненного прогресса
+
   GameNotifier() {
     _loadProgress();
   }
@@ -393,45 +393,45 @@ class GameNotifier extends ChangeNotifier {
   ElementModel? get justDiscovered => _justDiscovered;
   PlacedElement? get selectedElement => _selectedElement;
 
-  // Рассчитываем список открытых рецептов и подсказок динамически
+
   List<RecipeBookItem> get recipeBook {
     final List<RecipeBookItem> items = [];
-    
+
     recipes.forEach((key, resultId) {
       final parts = key.split('+');
       final ingA = allElements[parts[0]]!;
       final ingB = allElements[parts[1]]!;
       final res = allElements[resultId]!;
-      
+
       final hasUnlockedResult = _unlockedElementIds.contains(resultId);
       final hasUnlockedIngA = _unlockedElementIds.contains(parts[0]);
       final hasUnlockedIngB = _unlockedElementIds.contains(parts[1]);
-      
+
       if (hasUnlockedResult) {
         items.add(RecipeBookItem(ingredientA: ingA, ingredientB: ingB, result: res));
       } else if (hasUnlockedIngA && hasUnlockedIngB) {
         items.add(RecipeBookItem(ingredientA: ingA, ingredientB: ingB, result: null));
       }
     });
-    
+
     return items;
   }
 
-  // --- ЛОГИКА СОХРАНЕНИЯ ПРОГРЕССА ---
 
-  // Асинхронно читаем сохраненные данные при старте игры
+
+
   Future<void> _loadProgress() async {
     try {
       final prefs = await SharedPreferences.getInstance();
-      
-      // 1. Загружаем инвентарь (открытые элементы)
+
+
       final List<String>? savedUnlocked = prefs.getStringList('unlocked_elements');
       if (savedUnlocked != null && savedUnlocked.isNotEmpty) {
         _unlockedElementIds.clear();
         _unlockedElementIds.addAll(savedUnlocked);
       }
-      
-      // 2. Загружаем точное состояние стола (карточки и их координаты)
+
+
       final String? savedCanvasJson = prefs.getString('canvas_elements');
       if (savedCanvasJson != null) {
         final List<dynamic> decodedList = jsonDecode(savedCanvasJson);
@@ -454,41 +454,41 @@ class GameNotifier extends ChangeNotifier {
     }
   }
 
-  // Тихое фоновое автосохранение
+
   Future<void> _saveProgress() async {
     try {
       final prefs = await SharedPreferences.getInstance();
-      
-      // 1. Записываем список открытых ID элементов
+
+
       await prefs.setStringList('unlocked_elements', _unlockedElementIds);
-      
-      // 2. Сериализуем и записываем элементы на холсте
+
+
       final List<Map<String, dynamic>> canvasList = _canvasElements.map((e) => {
         'id': e.id,
         'elementId': e.model.id,
         'dx': e.position.dx,
         'dy': e.position.dy,
       }).toList();
-      
+
       await prefs.setString('canvas_elements', jsonEncode(canvasList));
     } catch (e) {
       debugPrint('Ошибка автосохранения прогресса: $e');
     }
   }
 
-  // Глобальный сброс всей эволюции в ноль (вызывается из Книги Рецептов)
+
   Future<void> resetEntireGame() async {
     try {
       final prefs = await SharedPreferences.getInstance();
-      await prefs.clear(); // Стираем кэш SharedPreferences
-      
+      await prefs.clear();
+
       _unlockedElementIds.clear();
       _unlockedElementIds.addAll([
         'beer', 'cat', 'sofa', 'crypto', 'work', 'internet', 'human', 'food', 'money', 'toxic'
       ]);
       _canvasElements.clear();
       _selectedElement = null;
-      
+
       HapticsHelper.triggerSuccess();
       notifyListeners();
     } catch (e) {
@@ -496,7 +496,7 @@ class GameNotifier extends ChangeNotifier {
     }
   }
 
-  // --- КОНЕЦ ЛОГИКИ СОХРАНЕНИЯ ПРОГРЕССА ---
+
 
   Offset _clampPosition(Offset position) {
     final double maxX = _canvasSize.width - 94;
@@ -504,7 +504,7 @@ class GameNotifier extends ChangeNotifier {
 
     final double clampedX = position.dx.clamp(10.0, maxX > 10 ? maxX : 10.0);
     final double clampedY = position.dy.clamp(10.0, maxY > 10 ? maxY : 10.0);
-    
+
     return Offset(clampedX, clampedY);
   }
 
@@ -548,34 +548,34 @@ class GameNotifier extends ChangeNotifier {
       final random = math.Random();
       final double offsetX = random.nextDouble() * 60 - 30;
       final double offsetY = random.nextDouble() * 60 - 30;
-      
+
       final double centerX = (_canvasSize.width / 2) - 42 + offsetX;
       final double centerY = (_canvasSize.height / 2) - 42 + offsetY;
-      
-      final Offset centerPosition = _clampPosition(Offset(centerX, centerY)); 
+
+      final Offset centerPosition = _clampPosition(Offset(centerX, centerY));
       final newPlaced = PlacedElement(id: newId, model: model, position: centerPosition);
-      
+
       _canvasElements.add(newPlaced);
-      _selectedElement = newPlaced; 
-      
+      _selectedElement = newPlaced;
+
       HapticsHelper.triggerLight();
-      _saveProgress(); // Автосохранение
+      _saveProgress();
       notifyListeners();
     }
   }
 
   void spawnElement(ElementModel model, Offset position) {
-    final clampedPos = _clampPosition(position); 
+    final clampedPos = _clampPosition(position);
     final newId = '${DateTime.now().microsecondsSinceEpoch}_${model.id}';
     _canvasElements.add(PlacedElement(id: newId, model: model, position: clampedPos));
     HapticsHelper.triggerLight();
-    _saveProgress(); // Автосохранение
+    _saveProgress();
     notifyListeners();
   }
 
   void moveElement(PlacedElement element, Offset newPosition) {
-    element.position = _clampPosition(newPosition); 
-    _saveProgress(); // Автосохранение
+    element.position = _clampPosition(newPosition);
+    _saveProgress();
     notifyListeners();
   }
 
@@ -584,15 +584,15 @@ class GameNotifier extends ChangeNotifier {
       _selectedElement = null;
     }
     _canvasElements.removeWhere((e) => e.id == element.id);
-    _saveProgress(); // Автосохранение
+    _saveProgress();
     notifyListeners();
   }
 
   void clearCanvas() {
     _canvasElements.clear();
-    _selectedElement = null; 
+    _selectedElement = null;
     HapticsHelper.triggerLight();
-    _saveProgress(); // Автосохранение
+    _saveProgress();
     notifyListeners();
   }
 
@@ -602,7 +602,7 @@ class GameNotifier extends ChangeNotifier {
   }
 
   void dropElement(DragPayload payload, Offset dropPosition) {
-    const double mergeRadius = 85.0; 
+    const double mergeRadius = 85.0;
     PlacedElement? targetToMerge;
     double closestDistance = double.infinity;
 
@@ -651,7 +651,7 @@ class GameNotifier extends ChangeNotifier {
       final newPlaced = PlacedElement(
         id: newId,
         model: resultModel,
-        position: _clampPosition(target.position), 
+        position: _clampPosition(target.position),
       );
       _canvasElements.add(newPlaced);
       _selectedElement = newPlaced;
@@ -662,7 +662,7 @@ class GameNotifier extends ChangeNotifier {
       }
 
       HapticsHelper.triggerSuccess();
-      _saveProgress(); // Автосохранение
+      _saveProgress();
       AdsService.maybeShowInterstitial();
     } else {
       if (active.origin == null) {
@@ -670,19 +670,19 @@ class GameNotifier extends ChangeNotifier {
         final random = math.Random();
         final double offsetX = random.nextDouble() * 40 - 20;
         final double offsetY = random.nextDouble() * 40 - 20;
-        
-        final Offset spawnPos = _clampPosition(target.position + Offset(76 + offsetX, 12 + offsetY)); 
+
+        final Offset spawnPos = _clampPosition(target.position + Offset(76 + offsetX, 12 + offsetY));
         final newPlaced = PlacedElement(id: newId, model: active.model, position: spawnPos);
         _canvasElements.add(newPlaced);
-        
+
         _selectedElement = newPlaced;
         HapticsHelper.triggerFailure();
-        _saveProgress(); // Автосохранение
+        _saveProgress();
       } else {
         moveElement(active.origin!, target.position + const Offset(60, 60));
-        _selectedElement = null; 
+        _selectedElement = null;
         HapticsHelper.triggerFailure();
-        _saveProgress(); // Автосохранение
+        _saveProgress();
       }
     }
     notifyListeners();

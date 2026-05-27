@@ -2,7 +2,7 @@ import 'package:flutter/material.dart';
 import 'element_model.dart';
 
 class PlacedElement {
-  final String id; // Уникальный id инстанса на столе
+  final String id;
   final ElementModel model;
   Offset position;
 
